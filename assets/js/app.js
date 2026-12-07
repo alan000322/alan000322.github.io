@@ -93,8 +93,11 @@ function summary() {
 function entries(items) {
   return list(items)
     .map((e) => {
-      const bullets = list(e.bullets).map((b) => `<li>${md(b)}${extLink(b.href)}${(b.hrefs || []).map((link) => extLink(link.href)).join('')}</li>`).join('');
-      const note = e.note ? `<p class="entry__note">${md(tv(e.note))}</p>` : '';
+      const bullets = list(e.bullets).map((b) => {
+        const text = md({ ...pdfValue(b), ...pdfValue(tv(b)) });
+        return text ? `<li>${text}${extLink(b.href)}${(b.hrefs || []).map((link) => extLink(link.href)).join('')}</li>` : '';
+      }).join('');
+      const note = md(tv(e.note));
       const tags = e.tags ? `<p class="entry__tags">${tv(e.tags).map((x) => `<span>${esc(x)}</span>`).join('')}</p>` : '';
       return `<article class="entry">
         <div class="entry__head">
@@ -102,7 +105,7 @@ function entries(items) {
           ${period(e.period, e.periodNote)}
           ${e.org ? `<p class="entry__org">${esc(t(tv(e.org)))}</p>` : ''}
         </div>
-        ${note}
+        ${note ? `<p class="entry__note">${note}</p>` : ''}
         ${bullets ? `<ul class="bullets">${bullets}</ul>` : ''}
         ${tags}
       </article>`;

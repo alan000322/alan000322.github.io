@@ -77,7 +77,7 @@ export const data = {
       },
     },
     tech: {
-      zh: '中央社媒體實驗室工程師，為中央社從零打造台灣媒體第一個 MCP Server 並上架 Claude 官方 Connector Directory。具生物資訊、新聞傳播雙碩士學位，曾發表**第一作者期刊論文**。熟悉 AI 工具、自然語言處理（NLP）與資料科學技術，運用 TypeScript、Python 與 Elasticsearch **建置後端及搜尋服務**，並部署於 GCP。',
+      zh: '**中央社媒體實驗室工程師，為中央社從零打造台灣媒體第一個 MCP Server 並上架 Claude 官方 Connector Directory 與 OpenAI Plugins。具資訊、傳播雙碩士，曾發表第一作者期刊論文。熟悉 AI 工具、自然語言處理（NLP）與資料科學技術，運用 TypeScript、Python 搭配 SQLite、Cloud SQL 與 Elasticsearch 建置後端及搜尋服務，並部署於 GCP。**',
       en: 'Engineer at the Taiwan Central News Agency (CNA) Media Lab. I built Taiwan’s first MCP server for CNA and got it listed in Claude’s official Connector Directory. I hold master’s degrees in Bioinformatics and Journalism and have published **a journal paper as first author**. I work with AI tools, natural language processing (NLP) and data science techniques and deploying them on GCP.',
     },
     media: {
@@ -104,11 +104,15 @@ export const data = {
       },
       org: { zh: '中央通訊社　資訊暨創新中心・媒體實驗室', en: 'Taiwan Central News Agency (CNA) — Media Lab' },
       period: { zh: '2024.07 — 至今', en: '2024.07 — Present' },
-      note: { zh: '2026.01 起為編制內工程師（2024.07–2025.12 為特約工程師）', en: 'Appointed to a permanent engineering position in 2026.01; contract engineer 2024.07–2025.12' },
+      note: {
+        tech: { zh: '', en: 'Appointed to a permanent engineering position in 2026.01; contract engineer 2024.07–2025.12' },
+        default: { zh: '2026.01 起為編制內工程師（2024.07–2025.12 為特約工程師）', en: 'Appointed to a permanent engineering position in 2026.01; contract engineer 2024.07–2025.12' },
+      },
       rank: { default: 0 },
       bullets: [
         {
           zh: '主導 **中央社 MCP Server** 從零開發，建置新聞搜尋工具；著手設計結合 Elasticsearch BM25 和 rerank 的檢索系統，並運用 GCP 部署服務及資料庫；依據 MCP Apps 規格設計互動介面，讓 AI 回答以更直觀的視覺化方式呈現，並規劃中央社 MCP 的商業化模式。',
+          tech: { zh: '**主導中央社 MCP Server 從零開發，建置新聞搜尋工具；著手設計結合 Elasticsearch BM25 和 rerank 的檢索系統，運用 GCP 部署，並建置產品頁面與使用者 Dashboard；著手規劃中央社 MCP 的商業化模式。**' },
           href: 'work/cna-mcp/',
           en: 'Led the development of **CNA’s MCP Server** from scratch and built tools for news search. Began designing a retrieval system combining Elasticsearch BM25 with reranking, and deployed its services and databases on GCP. Designed interactive interfaces based on the MCP Apps specification to present AI responses through clearer, more intuitive visualizations, and planned a commercialization model for CNA’s MCP service.',
           pdf: {
@@ -118,6 +122,7 @@ export const data = {
         },
         {
           zh: '開發「**志明編輯助手**」Chrome 擴充功能，提供錯字檢查、標題建議、翻譯、配圖等 8 項功能，成為中央社目前使用最廣泛的 AI 工具，逾 90% 同事認為有助提升工作效率。',
+          tech: { zh: '**開發「志明編輯助手」Chrome 擴充功能，提供錯字檢查、標題建議、翻譯、配圖等 8 項後端服務，建置於 Cloud Function 並搭配 Proxy Routing，成為中央社目前使用最廣泛的 AI 工具，逾 90% 同事認為有助提升工作效率。**' },
           href: 'work/jiming-editor/',
           en: 'Developed **Jiming**, a Chrome extension with 8 features including typo checking, headline suggestions, translation and photo matching. It is now CNA’s most widely used AI tool, with over 90% of colleagues reporting improved efficiency.',
           pdf: {
@@ -146,6 +151,7 @@ export const data = {
         {
           tracks: ['tech', 'ai', 'media'],
           zh: '建置中央社中文斷詞、關鍵字與 NER 服務，以及配圖、影片推薦系統（GPT-4o Vision + Elasticsearch）。',
+          tech: { zh: '**建置中央社中文斷詞後端服務、關鍵字與 NER 服務，以及配圖、影片推薦系統 API（GPT-4o Vision + Elasticsearch）。**' },
           href: 'work/nlp-media/',
           en: 'Built Chinese word segmentation, keyword extraction and named entity recognition (NER) services for CNA, along with photo and video recommendation systems using GPT-4o Vision and Elasticsearch.',
           pdf: {
@@ -156,6 +162,7 @@ export const data = {
         {
           tracks: ['media', 'tech'],
           zh: '參與數位專題：12 強棒球數據分析；選舉即時開票與中選會 API 串接。',
+          tech: { zh: '' },
           href: 'work/data-journalism/',
           en: 'Contributed to digital news features, including Premier12 baseball data analysis and live election results through integration with the Central Election Commission API.',
           pdf: false,
@@ -274,6 +281,15 @@ export const data = {
   ],
 
   publications: [
+    {
+      title: {
+        zh: '**何家慈**。醫師亦是網紅？以大型語言模型輔助之台灣醫師 Facebook 貼文內容分析。',
+        en: '**Ho, C.-T.** Between healer and influencer: An LLM-assisted content analysis of Taiwanese doctors’ Facebook posts.',
+      },
+      meta: { zh: '國立臺灣大學碩士論文', en: 'Master’s thesis, National Taiwan University' },
+      period: '2026',
+      href: 'https://tdr.lib.ntu.edu.tw/jspui/handle/123456789/103484',
+    },
     {
       title: { zh: '**Ho, C. T.**, et al. Discovering the Ultimate Limits of Protein Secondary Structure Prediction. Biomolecules, 11(11), 1627.', en: '**Ho, C. T.**, et al. Discovering the Ultimate Limits of Protein Secondary Structure Prediction. Biomolecules, 11(11), 1627.' },
       meta: { zh: '第一作者', en: 'First author', pdf: { zh: '', en: '' } },
