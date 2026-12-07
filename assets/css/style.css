@@ -667,10 +667,10 @@ html[data-pdf="true"] .sheet {
 }
 html[data-pdf="true"] .id {
   display: grid;
-  grid-template-columns: minmax(54mm, 0.78fr) minmax(0, 1.22fr);
+  grid-template-columns: minmax(48mm, 0.65fr) minmax(0, 1.35fr);
   grid-template-areas: "name intro" "contact intro";
-  gap: 3mm 8mm;
-  padding: 7mm var(--pad) 4mm;
+  gap: 2mm 6mm;
+  padding: 4mm var(--pad) 3mm;
   border-bottom: 1.5px solid var(--rule);
 }
 html[data-pdf="true"] .id__main { font-size: 29pt; }
@@ -705,11 +705,11 @@ html[data-pdf="true"] .id__contact .v {
   font-size: 8pt;
 }
 html[data-pdf="true"] .main { display: block; }
-html[data-pdf="true"] .sec {
+html[data-pdf="true"][data-layout="single"] .sec {
   display: grid;
-  grid-template-columns: 27mm 1fr;
-  gap: 5mm;
-  padding: 2.4mm var(--pad);
+  grid-template-columns: 24mm minmax(0, 1fr);
+  gap: 4mm;
+  padding: 1.6mm var(--pad);
   border-top: 1px solid var(--hair);
 }
 html[data-pdf="true"] .main > .sec:first-child { border-top: 0; }
@@ -720,7 +720,7 @@ html[data-pdf="true"] .sec__h {
   line-height: 1.3;
 }
 html[data-pdf="true"] .sec__h::after { display: none; }
-html[data-pdf="true"] .entry + .entry { margin-top: 1.4mm; padding-top: 1.4mm; }
+html[data-pdf="true"] .entry + .entry { margin-top: 1mm; padding-top: 1mm; }
 html[data-pdf="true"] .entry__head {
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: 3mm;
@@ -744,7 +744,7 @@ html[data-pdf="true"] .sec--education .entry__note {
 }
 html[data-pdf="true"] .period { font-size: 7.5pt; }
 html[data-pdf="true"] .period__note { margin-top: 0.4mm; font-size: 6.2pt; }
-html[data-pdf="true"] .bullets { margin-top: 1.5mm; gap: 1mm; font-size: 8.5pt; line-height: 1.42; }
+html[data-pdf="true"] .bullets { margin-top: 1.1mm; gap: 0.7mm; font-size: 8.5pt; line-height: 1.36; }
 html[data-pdf="true"] .bullets li { padding-left: 13px; }
 html[data-pdf="true"] .bullets li::before {
   content: "•";
@@ -759,40 +759,46 @@ html[data-pdf="true"] .bullets li::before {
 html[data-pdf="true"] .rows li {
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: 3mm;
-  padding: 1.1mm 0;
+  padding: 0.8mm 0;
   font-size: 8.5pt;
 }
 html[data-pdf="true"] .rows .period { grid-column: 2; grid-row: 1; margin: 0; }
 html[data-pdf="true"] .row__t { grid-column: 1; grid-row: 1; }
 html[data-pdf="true"] .row__m { grid-column: 1; grid-row: 2; font-size: 7.5pt; }
 html[data-pdf="true"] .skills { grid-template-columns: 1fr; gap: 1.5mm; }
-html[data-pdf="true"] .skill { display: grid; grid-template-columns: 32mm 1fr; align-items: center; gap: 2mm; }
+html[data-pdf="true"] .skill { display: grid; grid-template-columns: 25mm minmax(0, 1fr); align-items: center; gap: 2mm; }
 html[data-pdf="true"] .skill h3 { margin: 0; font-size: 8pt; }
 html[data-pdf="true"] .skill p { gap: 3px; }
 html[data-pdf="true"] .skill p span { padding: 2px 4px; font-size: 7.5pt; }
 html[data-pdf="true"] .more,
 html[data-pdf="true"] .marquee { display: none !important; }
 .pdf-footer {
-  position: absolute;
-  left: var(--pad);
-  right: var(--pad);
-  bottom: 3mm;
-  color: var(--muted);
-  font: 500 6.8pt/1.2 var(--mono);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2mm;
+  margin-top: auto;
+  padding: 2mm var(--pad) 0;
   text-align: right;
 }
+.pdf-footer a { font: 700 8pt/1.3 var(--sans); text-decoration: underline; }
+.pdf-footer__address { color: var(--muted); font: 500 6.8pt/1.35 var(--mono); }
+.pdf-footer__qr { flex: 0 0 22mm; }
+.pdf-footer__qr svg { display: block; width: 100%; height: auto; shape-rendering: crispEdges; }
 
 /* English copy runs longer; keep the same content and hierarchy on one A4 page. */
-html[data-pdf="true"][lang="en"] .id { padding-top: 6mm; padding-bottom: 4mm; }
-html[data-pdf="true"][lang="en"] .lead { font-size: 9pt; line-height: 1.42; }
-html[data-pdf="true"][lang="en"] .sec { padding-top: 2.2mm; padding-bottom: 2.2mm; }
+html[data-pdf="true"][lang="en"] .id { grid-template-columns: minmax(54mm, 0.7fr) minmax(0, 1.3fr); }
+html[data-pdf="true"][lang="en"]:not([data-track="startup"]) .id__main { font-size: 25pt; }
+html[data-pdf="true"][lang="en"] .lead { font-size: 8.5pt; line-height: 1.35; }
+html[data-pdf="true"][lang="en"] .sec { padding-block: 1.1mm; }
 html[data-pdf="true"][lang="en"] .sec__h { font-size: 9pt; }
-html[data-pdf="true"][lang="en"] .entry + .entry { margin-top: 1.1mm; padding-top: 1.1mm; }
 html[data-pdf="true"][lang="en"] .entry__head h3 { font-size: 8.7pt; }
 html[data-pdf="true"][lang="en"] .entry__org { font-size: 7.8pt; }
 html[data-pdf="true"][lang="en"] .bullets { margin-top: 1mm; gap: 0.6mm; font-size: 7.7pt; line-height: 1.32; }
 html[data-pdf="true"][lang="en"] .sec--education .entry__note { font-size: 6.4pt; }
 html[data-pdf="true"][lang="en"] .row__t { font-size: 7.5pt; }
+html[data-pdf="true"][lang="en"] .skill { grid-template-columns: 31mm minmax(0, 1fr); }
+html[data-pdf="true"][lang="en"] .skill p span { padding: 1px 3px; }
 .print-pdf {
   position: fixed;
   z-index: 10;
@@ -849,8 +855,8 @@ html[data-pdf="true"] .print-pdf { position: static; padding: 13px 18px; }
   a { text-decoration: none; }
   html[data-pdf="true"] body { font-size: 10.5px; }
   html[data-pdf="true"] .canvas { display: block; min-height: 0; padding: 0; }
-  html[data-pdf="true"] .sheet { display: block; position: relative; height: 275mm; min-height: 0; overflow: hidden; padding-bottom: 5mm; }
-  html[data-pdf="true"] .pdf-footer { position: absolute; left: 0; right: 0; bottom: 0; }
+  html[data-pdf="true"] .sheet { display: flex; flex-direction: column; min-height: 274mm; overflow: visible; }
+  .pdf-footer { break-inside: avoid; }
 }
 
 /* justfont: explicit classes also let the service discover dynamic text. */

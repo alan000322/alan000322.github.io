@@ -30,7 +30,7 @@ export const data = {
   // One-page PDF editions deliberately keep fewer sections than the web resume.
   pdfOrder: {
     ai: ['experience', 'education', 'projects', 'leadership', 'publications', 'skills'],
-    tech: ['experience', 'skills', 'education', 'publications'],
+    tech: ['experience', 'skills', 'education', 'projects', 'publications'],
     media: ['experience', 'journalism', 'awards', 'writing'],
     startup: ['experience', 'projects', 'leadership', 'education'],
   },

@@ -1,19 +1,16 @@
 import { data } from './content.js';
+import { renderSVG } from './vendor/uqr-0.1.3.mjs';
 
 const root = document.documentElement;
 const q = new URLSearchParams(location.search);
 const lang = root.dataset.lang;
 const track = root.dataset.track;
 const pdfMode = root.dataset.pdf === 'true';
-const resumeParams = new URLSearchParams(location.search);
-resumeParams.delete('pdf');
-const resumeQuery = resumeParams.toString();
-const resumeUrl = `alan000322.github.io/${resumeQuery ? `?${resumeQuery}` : ''}`;
 
 // No photo by default. Chinese can opt in with ?photo=formal|talk; English never shows one.
 const photoParam = q.get('photo');
-const photoKey = !pdfMode && lang === 'zh' && data.photos[photoParam] ? photoParam : null;
-const photo = photoKey ? data.photos[photoKey] : null;
+const photoKey = lang === 'zh' && Object.hasOwn(data.photos, photoParam) ? photoParam : null;
+const photo = !pdfMode && photoKey ? data.photos[photoKey] : null;
 root.dataset.layout = photo ? 'split' : 'single';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -157,6 +154,23 @@ function marquee() {
   return `<div class="marquee" aria-hidden="true"><div class="marquee__track">${words}${words}</div></div>`;
 }
 
+function pdfFooter() {
+  const url = new URL('https://alan000322.github.io/');
+  url.searchParams.set('track', track);
+  if (lang === 'en') url.searchParams.set('lang', 'en');
+  if (photoKey) url.searchParams.set('photo', photoKey);
+  const label = lang === 'zh' ? '查看完整履歷' : 'View full résumé';
+  const address = url.host + url.pathname + url.search;
+  const qr = renderSVG(url.href, { ecc: 'M', border: 4 });
+  return `<footer class="pdf-footer">
+    <div>
+      <a href="${esc(url.href)}">${label}</a>
+      <p class="pdf-footer__address">${esc(address)}</p>
+    </div>
+    <div class="pdf-footer__qr" aria-hidden="true">${qr}</div>
+  </footer>`;
+}
+
 function render() {
   const order = pdfMode ? data.pdfOrder[track] : data.order[track];
   const sideKeys = pdfMode ? [] : photo ? order.side : [];
@@ -173,7 +187,7 @@ function render() {
       ${build(mainKeys)}
     </div>
     ${sideKeys.length ? `<aside class="side">${build(sideKeys)}</aside>` : ''}
-    ${pdfMode ? `<footer class="pdf-footer">${lang === 'zh' ? '完整履歷請見' : 'Full résumé:'} ${esc(resumeUrl)}</footer>` : ''}`;
+    ${pdfMode ? pdfFooter() : ''}`;
 
   const label = lang === 'zh' ? '下載／列印 PDF' : 'Download / Print PDF';
   document.querySelector('.canvas').insertAdjacentHTML('afterbegin', `<button class="print-pdf" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v5H7zM7 16h10v5H7zM5 8h14a2 2 0 0 1 2 2v7h-4v-1H7v1H3v-7a2 2 0 0 1 2-2zM17 11h1"/></svg><span>${label}</span></button>`);
