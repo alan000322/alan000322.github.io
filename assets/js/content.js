@@ -145,7 +145,7 @@ export const data = {
           },
         },
         {
-          zh: '開發中央社短影音工作流，提供短影音編輯以 Discord 作為使用入口、Claude Code Plugin 執行製作；提供外文社群編輯以網站為使用入口，串接 Hyperframe 後端渲染，快速製作模板化每週新聞回顧。',
+          zh: '開發中央社**短影音工作流**，提供短影音編輯以 Discord 作為使用入口、Claude Code Plugin 執行製作；提供外文社群編輯以網站為使用入口，串接 Hyperframe 後端渲染，快速製作模板化每週新聞回顧。',
           href: 'work/jiming-shorts/',
           en: 'Developed two short-form video tools for CNA: a Discord workflow powered by a Claude Code plugin for video editors, and a web tool with Hyperframe backend rendering for foreign-language social media editors to quickly produce templated weekly news recaps.',
           pdf: false,
