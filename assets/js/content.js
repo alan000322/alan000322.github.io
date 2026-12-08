@@ -293,15 +293,15 @@ export const data = {
       href: 'https://tdr.lib.ntu.edu.tw/jspui/handle/123456789/103484',
     },
     {
+      title: { zh: 'Rauchfleisch, A., Kao, J. J., Tseng, T. H., **Ho, C. T.**, & Li, L. Y. Maximizing Science Outreach on Facebook. Media and Communication, 11(1).', en: 'Rauchfleisch, A., Kao, J. J., Tseng, T. H., **Ho, C. T.**, & Li, L. Y. Maximizing Science Outreach on Facebook. Media and Communication, 11(1).' },
+      period: '2023',
+      href: 'https://www.ssoar.info/ssoar/handle/document/88156',
+    },
+    {
       title: { zh: '**Ho, C. T.**, et al. Discovering the Ultimate Limits of Protein Secondary Structure Prediction. Biomolecules, 11(11), 1627.', en: '**Ho, C. T.**, et al. Discovering the Ultimate Limits of Protein Secondary Structure Prediction. Biomolecules, 11(11), 1627.' },
       meta: { zh: '第一作者', en: 'First author', pdf: { zh: '', en: '' } },
       period: '2021',
       href: 'https://doi.org/10.3390/biom11111627',
-    },
-    {
-      title: { zh: 'Rauchfleisch, A., Kao, J. J., Tseng, T. H., **Ho, C. T.**, & Li, L. Y. Maximizing Science Outreach on Facebook. Media and Communication, 11(1).', en: 'Rauchfleisch, A., Kao, J. J., Tseng, T. H., **Ho, C. T.**, & Li, L. Y. Maximizing Science Outreach on Facebook. Media and Communication, 11(1).' },
-      period: '2023',
-      href: 'https://www.ssoar.info/ssoar/handle/document/88156',
     },
   ],
 
