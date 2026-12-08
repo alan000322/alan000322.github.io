@@ -186,7 +186,7 @@ export const data = {
     },
     {
       title: { zh: '兼任研究助理', en: 'Research Assistant' },
-      org: { zh: '國立臺灣大學　劉好迪老師（Adrian Rauchfleisch）', en: 'National Taiwan University — Prof. Adrian Rauchfleisch' },
+      org: { zh: '國立臺灣大學　劉好迪老師（Dr. Adrian Rauchfleisch）', en: 'National Taiwan University — Prof. Adrian Rauchfleisch' },
       period: '2022.05 — 2023.12',
       rank: { default: 20, media: 10 },
       tracks: ['tech', 'ai', 'media'],
