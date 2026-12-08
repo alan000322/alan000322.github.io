@@ -279,7 +279,7 @@ export const data = {
     { title: { zh: '《為何個資外洩始終不減？》', en: 'Why Personal-Data Leaks Keep Happening' }, meta: { zh: '報導者｜主責資料處理與視覺化，共同採訪寫作（R、Python）', en: 'The Reporter · led data and visuals, co-reported (R, Python)' }, period: '2023', href: 'https://www.twreporter.org/a/personal-data-leaked-e-commerce' },
     { title: { zh: '《數據看棒球經典賽》', en: 'The World Baseball Classic in Data' }, meta: { zh: 'Baseball Savant、Flourish', en: 'Baseball Savant, Flourish' }, period: '2023', href: 'posts/2023-03-14-wbc-poola/', pdf: false },
     { title: { zh: '《台灣觀眾 Netflix 觀劇全解析》', en: 'What Taiwan Watches on Netflix' }, meta: { zh: '爬取排行資料，R 分析與互動網頁', en: 'Scraped rankings, R analysis, interactive page' }, period: '2022', href: 'https://alan000322.github.io/KoreaDrama-TaiwanNetflixAnalysis/', pdf: false },
-    { title: { zh: '**全部作品與資料分析文章**', en: '**All work and data posts**' }, href: 'work/data-journalism/', pdf: false },
+    { title: { zh: '**全部作品與資料分析文章**', en: '**All work and data posts**' }, href: 'https://vocus.cc/salon/chiatzu', pdf: false },
   ],
 
   publications: [
