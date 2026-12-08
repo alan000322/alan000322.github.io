@@ -114,6 +114,9 @@ export const data = {
           zh: '主導 **中央社 MCP Server** 從零開發，建置新聞搜尋工具；著手設計結合 Elasticsearch BM25 和 rerank 的檢索系統，並運用 GCP 部署服務及資料庫；依據 MCP Apps 規格設計互動介面，讓 AI 回答以更直觀的視覺化方式呈現，並規劃中央社 MCP 的商業化模式。',
           tech: { zh: '主導**中央社 MCP Server 從零開發**，建置新聞搜尋工具；著手設計結合 Elasticsearch BM25 和 rerank 的檢索系統，運用 **GCP 部署**，並建置產品頁面與使用者 Dashboard；著手規劃中央社 MCP 的商業化模式。' },
           href: 'work/cna-mcp/',
+          hrefs: [
+            { href: 'https://alan000322.github.io/mcp-slides/#1', label: { zh: '中央社 MCP 開發紀實簡報', en: 'CNA MCP development slides' } },
+          ],
           en: 'Led the development of **CNA’s MCP Server** from scratch and built tools for news search. Began designing a retrieval system combining Elasticsearch BM25 with reranking, and deployed its services and databases on GCP. Designed interactive interfaces based on the MCP Apps specification to present AI responses through clearer, more intuitive visualizations, and planned a commercialization model for CNA’s MCP service.',
           pdf: {
             zh: '主導 **中央社 MCP Server** 從零開發：建置新聞搜尋、BM25 + rerank 檢索與 MCP Apps 互動介面，部署於 GCP，並規劃商業化模式。',

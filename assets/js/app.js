@@ -50,11 +50,12 @@ const contactIcon = (name) => ({
 }[name] || '');
 const externalLinkIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M18 13v5H6V6h5"/></svg>';
 // Internal pages keep the current ?lang / ?track; external ones open in a new tab.
-const extLink = (href) => {
+const extLink = (href, label) => {
   if (!href) return '';
   const external = /^https?:/.test(href);
   const url = external ? href : href + location.search;
-  return ` <a class="more" href="${esc(url)}"${external ? ' target="_blank" rel="noopener"' : ''} aria-label="${esc(L('more'))}">${externalLinkIcon}</a>`;
+  const name = esc(label ? t(label) : L('more'));
+  return ` <a class="more" href="${esc(url)}"${external ? ' target="_blank" rel="noopener"' : ''} aria-label="${name}"${label ? ` title="${name}"` : ''}>${externalLinkIcon}</a>`;
 };
 
 const section = (key, body, cls = '') =>
@@ -92,7 +93,8 @@ function entries(items) {
     .map((e) => {
       const bullets = list(e.bullets).map((b) => {
         const text = md({ ...pdfValue(b), ...pdfValue(tv(b)) });
-        return text ? `<li>${text}${extLink(b.href)}${(b.hrefs || []).map((link) => extLink(link.href)).join('')}</li>` : '';
+        const links = (b.hrefs || []).map(({ href, label }) => extLink(href, label)).join('');
+        return text ? `<li>${text}${extLink(b.href)}${links}</li>` : '';
       }).join('');
       const note = md(tv(e.note));
       const tags = e.tags ? `<p class="entry__tags">${tv(e.tags).map((x) => `<span>${esc(x)}</span>`).join('')}</p>` : '';
