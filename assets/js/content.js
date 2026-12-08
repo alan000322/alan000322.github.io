@@ -54,7 +54,7 @@ export const data = {
   profile: {
     name: { zh: '何家慈', en: 'Chia Tzu Ho' },
     role: {
-      tech: { zh: '軟體工程師・後端與資料', en: 'Software Engineer — Backend & Data' },
+      tech: { zh: '', en: 'Software Engineer — Backend & Data' },
       ai: { zh: '生成式 AI 工程師', en: 'Generative AI Engineer' },
       media: { zh: '媒體科技工程師・資料新聞', en: 'Newsroom Technologist & Data Journalist' },
       startup: { zh: '產品導向工程師', en: 'Product-minded Engineer' },
@@ -77,7 +77,7 @@ export const data = {
       },
     },
     tech: {
-      zh: '中央社媒體實驗室工程師，為**中央社從零打造台灣媒體第一個 MCP Server** 並上架 Claude 官方 Connector Directory 與 OpenAI Plugins。具**資訊、傳播雙碩士**，曾發表第一作者期刊論文。熟悉 AI 工具、自然語言處理（NLP）與資料科學技術，並理解使用者需求，運用 TypeScript、Python 搭配 SQLite、Cloud SQL 與 Elasticsearch 建置後端及搜尋服務，並部署於 GCP。',
+      zh: '中央社媒體實驗室工程師，為**中央社從零打造台灣媒體第一個 MCP Server** 並上架 Claude 官方 Connector Directory 與 OpenAI Plugins。具**資訊、傳播雙碩士**，曾發表第一作者期刊論文。熟悉 AI 工具、自然語言處理與資料科學技術，並理解使用者需求，運用 TypeScript、Python 搭配 SQLite、Cloud SQL 與 Elasticsearch 建置後端及搜尋服務，並部署於 GCP。',
       en: 'Engineer at the Taiwan Central News Agency (CNA) Media Lab. I built Taiwan’s first MCP server for CNA and got it listed in Claude’s official Connector Directory. I hold master’s degrees in Bioinformatics and Journalism and have published **a journal paper as first author**. I work with AI tools, natural language processing (NLP) and data science techniques and deploying them on GCP.',
     },
     media: {

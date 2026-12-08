@@ -63,7 +63,7 @@ const section = (key, body, cls = '') =>
 
 /* ---------- blocks ---------- */
 
-function identity() {
+function identity(role) {
   const p = data.profile;
   const contact = p.contact
     .filter((c) => (!c.lang || c.lang === lang) && (!pdfMode || c.icon === 'email'))
@@ -77,7 +77,7 @@ function identity() {
     ${img}
     <div class="id__name">
       <h1><span class="id__main">${esc(t(p.name))}</span>${altName}</h1>
-      <p class="id__role">${esc(t(tv(p.role)))}</p>
+      ${role ? `<p class="id__role">${esc(role)}</p>` : ''}
     </div>
     ${photo ? '' : `<div class="id__intro"><p class="lead">${md(tv(data.summary))}</p></div>`}
     <ul class="id__contact">${contact}</ul>
@@ -179,10 +179,12 @@ function render() {
   const mainKeys = pdfMode ? order : photo ? order.main : [...order.main, ...order.side];
   const build = (keys) => keys.map((k) => builders[k]?.() ?? '').join('');
 
-  document.title = `${t(data.profile.name)}${lang === 'zh' ? ` ${data.profile.name.en}` : ''} — ${t(tv(data.profile.role))}${pdfMode ? ' — A4' : ''}`;
+  const name = `${t(data.profile.name)}${lang === 'zh' ? ` ${data.profile.name.en}` : ''}`;
+  const role = t(tv(data.profile.role));
+  document.title = [name, role, pdfMode ? 'A4' : ''].filter(Boolean).join(' — ');
 
   document.getElementById('sheet').innerHTML = `
-    ${identity()}
+    ${identity(role)}
     ${marquee()}
     <div class="main">
       ${summary()}
