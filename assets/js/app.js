@@ -5,6 +5,7 @@ const root = document.documentElement;
 const q = new URLSearchParams(location.search);
 const lang = root.dataset.lang;
 const track = root.dataset.track;
+const baseTrack = track === 'baseball' ? 'tech' : track;
 const pdfMode = root.dataset.pdf === 'true';
 
 // No photo by default. Chinese can opt in with ?photo=formal|talk; English never shows one.
@@ -27,20 +28,22 @@ const t = (v) => {
   return v == null ? '' : typeof v === 'string' ? v : (v[lang] ?? v.zh ?? '');
 };
 
-// Per-track value: { tech, ai, media, startup, default }.
-const tv = (v) => (v && (v[track] !== undefined || v.default !== undefined) ? v[track] ?? v.default : v);
+// Baseball inherits tech content unless it defines its own value.
+const trackValue = (v) => v?.[track] ?? v?.[baseTrack] ?? v?.default;
+const tv = (v) => trackValue(v) ?? v;
 
 // Inline markup after escaping: **bold** only.
 const md = (s) => esc(t(s)).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 
+const matchesTrack = (tracks) => !tracks || tracks.includes(track) || tracks.includes(baseTrack);
 const inTrack = (x) =>
-  (!x.tracks || x.tracks.includes(track)) &&
+  matchesTrack(x.tracks) &&
   (!pdfMode || x.pdf !== false) &&
-  (!pdfMode || !x.pdfTracks || x.pdfTracks.includes(track));
-const byRank = (a, b) => (a.rank?.[track] ?? a.rank?.default ?? 50) - (b.rank?.[track] ?? b.rank?.default ?? 50);
+  (!pdfMode || matchesTrack(x.pdfTracks));
+const byRank = (a, b) => (trackValue(a.rank) ?? 50) - (trackValue(b.rank) ?? 50);
 const list = (xs) => (xs || []).filter(inTrack).sort(byRank);
 
-const L = (key) => t(data.labels[key]);
+const L = (key) => t(tv(data.labels[key]));
 const period = (p, note) => (p ? `<span class="period"><span>${esc(t(p))}</span>${note ? `<small class="period__note">${esc(t(note))}</small>` : ''}</span>` : '');
 const contactIcon = (name) => ({
   email: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v11h-17zM4 7l8 6 8-6"/></svg>',
@@ -137,6 +140,7 @@ const builders = {
   experience: () => section('experience', entries(data.experience)),
   projects: () => section('projects', entries(data.projects)),
   journalism: () => section('journalism', compact(data.journalism)),
+  analysis: () => section('analysis', compact(data.analysis)),
   research: () => section('research', entries(data.research)),
   publications: () => section('publications', compact(data.publications)),
   talks: () => section('talks', compact(data.talks)),

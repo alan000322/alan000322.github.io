@@ -2,7 +2,7 @@
 (function () {
   var q = new URLSearchParams(location.search);
   var lang = q.get('lang') === 'en' ? 'en' : 'zh';
-  var tracks = ['tech', 'ai', 'media', 'startup'];
+  var tracks = ['tech', 'baseball', 'ai', 'media', 'startup'];
   var track = tracks.indexOf(q.get('track')) > -1 ? q.get('track') : 'ai';
   var el = document.documentElement;
   el.lang = lang === 'en' ? 'en' : 'zh-Hant';

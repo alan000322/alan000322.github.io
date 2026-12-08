@@ -1,6 +1,26 @@
 // All resume content. Strings are { zh, en }; anything that varies by industry
-// is { tech, ai, media, startup, default }. `tracks` limits where an item shows,
+// is { tech, baseball, ai, media, startup, default }. `tracks` limits where an item shows,
 // `rank` orders items per track (lower first, default 50).
+
+const techOrder = {
+  main: ['experience', 'education', 'publications', 'projects', 'journalism', 'awards', 'leadership'],
+  side: ['skills', 'languages'],
+};
+const techPdfOrder = ['experience', 'skills', 'education', 'projects', 'publications'];
+
+const premier12Analysis = {
+  title: { zh: '《棒球 12 強特別報導：火球投手暴增》', en: 'Premier12 special: the rise of the fireball pitcher' },
+  meta: { zh: '中央社｜主責「遺珠」章節球速與球種分析', en: 'CNA · led the pitch speed & type analysis chapter' },
+  period: '2024',
+  href: 'https://www.cna.com.tw/project/20241113-fireball/index.html',
+};
+const wbcAnalysis = {
+  title: { zh: '《數據看棒球經典賽》', en: 'The World Baseball Classic in Data' },
+  meta: { zh: 'Baseball Savant、Flourish', en: 'Baseball Savant, Flourish' },
+  period: '2023',
+  href: 'posts/2023-03-14-wbc-poola/',
+};
+const analysisPortfolioUrl = 'https://vocus.cc/salon/chiatzu';
 
 export const data = {
   photos: {
@@ -13,9 +33,10 @@ export const data = {
       main: ['experience', 'projects', 'education', 'publications', 'awards', 'leadership'],
       side: ['skills', 'languages'],
     },
-    tech: {
-      main: ['experience', 'education', 'publications', 'projects', 'journalism', 'awards', 'leadership'],
-      side: ['skills', 'languages'],
+    tech: techOrder,
+    baseball: {
+      ...techOrder,
+      main: techOrder.main.map((key) => key === 'journalism' ? 'analysis' : key),
     },
     media: {
       main: ['experience', 'journalism', 'awards', 'writing', 'projects', 'education', 'publications', 'leadership'],
@@ -30,7 +51,8 @@ export const data = {
   // One-page PDF editions deliberately keep fewer sections than the web resume.
   pdfOrder: {
     ai: ['experience', 'education', 'projects', 'leadership', 'publications', 'skills'],
-    tech: ['experience', 'skills', 'education', 'projects', 'publications'],
+    tech: techPdfOrder,
+    baseball: [...techPdfOrder, 'analysis', 'awards'],
     media: ['experience', 'journalism', 'awards', 'writing'],
     startup: ['experience', 'projects', 'leadership', 'education'],
   },
@@ -39,12 +61,13 @@ export const data = {
     experience: { zh: '工作經歷', en: 'Experience' },
     projects: { zh: '專案與社群', en: 'Projects' },
     journalism: { zh: '資料新聞', en: 'Data Journalism' },
+    analysis: { zh: '資料分析', en: 'Data Analysis' },
     publications: { zh: '學術發表', en: 'Publications' },
     talks: { zh: '演講', en: 'Talks' },
     writing: { zh: '專欄寫作', en: 'Writing' },
     education: { zh: '學歷', en: 'Education' },
     leadership: { zh: '領導經驗', en: 'Leadership' },
-    awards: { zh: '獲獎', en: 'Awards' },
+    awards: { baseball: { zh: '獲獎經歷', en: 'Awards' }, default: { zh: '獲獎', en: 'Awards' } },
     skills: { zh: '技能', en: 'Skills' },
     languages: { zh: '語言', en: 'Languages' },
     highlights: { zh: '重點數據', en: 'Highlights' },
@@ -274,12 +297,18 @@ export const data = {
   ],
 
   journalism: [
-    { title: { zh: '《棒球 12 強特別報導：火球投手暴增》', en: 'Premier12 special: the rise of the fireball pitcher' }, meta: { zh: '中央社｜主責「遺珠」章節球速與球種分析', en: 'CNA · led the pitch speed & type analysis chapter' }, period: '2024', href: 'https://www.cna.com.tw/project/20241113-fireball/index.html' },
+    premier12Analysis,
     { title: { zh: '《莫要獨留青塚向黃昏：南山公墓墓葬群保存困境與展望》', en: 'Nanshan Cemetery: preserving a historic burial ground' }, meta: { zh: '網頁敘事與前端製作｜第七屆全球華文永續報導獎 學生組融媒體類優等獎', en: 'Interactive build · Merit Award, Student Multimedia, 7th Global Chinese Sustainability Journalism Awards' }, period: '2023', href: 'https://alan000322.github.io/cemetery_story/' },
     { title: { zh: '《為何個資外洩始終不減？》', en: 'Why Personal-Data Leaks Keep Happening' }, meta: { zh: '報導者｜主責資料處理與視覺化，共同採訪寫作（R、Python）', en: 'The Reporter · led data and visuals, co-reported (R, Python)' }, period: '2023', href: 'https://www.twreporter.org/a/personal-data-leaked-e-commerce' },
-    { title: { zh: '《數據看棒球經典賽》', en: 'The World Baseball Classic in Data' }, meta: { zh: 'Baseball Savant、Flourish', en: 'Baseball Savant, Flourish' }, period: '2023', href: 'posts/2023-03-14-wbc-poola/', pdf: false },
+    { ...wbcAnalysis, pdf: false },
     { title: { zh: '《台灣觀眾 Netflix 觀劇全解析》', en: 'What Taiwan Watches on Netflix' }, meta: { zh: '爬取排行資料，R 分析與互動網頁', en: 'Scraped rankings, R analysis, interactive page' }, period: '2022', href: 'https://alan000322.github.io/KoreaDrama-TaiwanNetflixAnalysis/', pdf: false },
-    { title: { zh: '**全部作品與資料分析文章**', en: '**All work and data posts**' }, href: 'https://vocus.cc/salon/chiatzu', pdf: false },
+    { title: { zh: '**全部作品與資料分析文章**', en: '**All work and data posts**' }, href: analysisPortfolioUrl, pdf: false },
+  ],
+
+  analysis: [
+    premier12Analysis,
+    wbcAnalysis,
+    { title: { zh: '**其他作品**', en: '**Other work**' }, href: analysisPortfolioUrl },
   ],
 
   publications: [
@@ -378,7 +407,7 @@ export const data = {
   awards: [
     {
       title: { zh: '第七屆全球華文永續報導獎　學生組融媒體類優等獎', en: 'Merit Award, Student Multimedia — 7th Global Chinese Sustainability Journalism Awards' },
-      tracks: ['media'],
+      tracks: ['media', 'baseball'],
       meta: { zh: 'TVBS 信望愛永續基金會｜《莫要獨留青塚向黃昏》', en: 'TVBS Foundation · “Nanshan Cemetery” interactive story' },
       period: '2023',
       href: 'https://news.tvbs.com.tw/life/2273681',
