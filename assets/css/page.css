@@ -5,7 +5,7 @@ html[data-lang="en"] [data-l="zh"] { display: none !important; }
 
 .page { display: block; width: 100%; min-width: 0; min-height: 0; overflow-x: clip; }
 
-/* ---------- top bar ---------- */
+/* ---------- return navigation ---------- */
 .crumb {
   display: flex;
   justify-content: space-between;
@@ -15,6 +15,7 @@ html[data-lang="en"] [data-l="zh"] { display: none !important; }
   border-bottom: 1px solid var(--rule);
   font-size: 13px;
 }
+.crumb--footer { border-top: 1px solid var(--rule); border-bottom: 0; }
 .crumb a { text-decoration: none; }
 .crumb a:hover { text-decoration: underline; }
 .crumb__back {
@@ -236,14 +237,7 @@ html[data-track="startup"] .card a:hover .card__t { color: var(--accent); }
 .archive li a:hover span:last-child { text-decoration: underline; }
 .archive time { font: 400 12.5px/1.7 var(--mono); color: var(--muted); }
 
-/* ---------- next / footer ---------- */
-.next { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule); }
-.next:has(> a:only-child) { grid-template-columns: 1fr; }
-.next a { padding: 18px var(--pad); text-decoration: none; display: grid; gap: 4px; }
-.next a + a { border-left: 1px solid var(--rule); text-align: right; }
-.next small { font-size: 12px; color: var(--muted); }
-.next span { font-weight: 600; }
-.next a:hover span { text-decoration: underline; }
+/* ---------- footer ---------- */
 .page .foot { border-top: 1px solid var(--rule); }
 
 .lang-note { padding: 10px var(--pad); border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
@@ -267,8 +261,6 @@ html[data-track="startup"] .card a:hover .card__t { color: var(--accent); }
   .device-gallery img:nth-child(3) { border-bottom: 0; }
   .prose figure.pair { grid-template-columns: 1fr; }
   .prose figure.pair img + img { border-left: 0; border-top: 1px solid var(--rule); }
-  .next { grid-template-columns: 1fr; }
-  .next a + a { border-left: 0; border-top: 1px solid var(--rule); text-align: left; }
   html[data-track="startup"] .page { border-inline: 0; }
 }
 
@@ -287,6 +279,6 @@ html[data-track="startup"] .card a:hover .card__t { color: var(--accent); }
 html[data-track="startup"] .page { border: 1px solid var(--rule); }
 
 @media print {
-  .crumb, .next { display: none; }
+  .crumb { display: none; }
   .facts { background: none !important; color: inherit !important; }
 }
