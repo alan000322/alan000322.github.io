@@ -77,7 +77,7 @@ export const data = {
       },
     },
     tech: {
-      zh: '**中央社媒體實驗室工程師，為中央社從零打造台灣媒體第一個 MCP Server 並上架 Claude 官方 Connector Directory 與 OpenAI Plugins。具資訊、傳播雙碩士，曾發表第一作者期刊論文。熟悉 AI 工具、自然語言處理（NLP）與資料科學技術，運用 TypeScript、Python 搭配 SQLite、Cloud SQL 與 Elasticsearch 建置後端及搜尋服務，並部署於 GCP。**',
+      zh: '中央社媒體實驗室工程師，為**中央社從零打造台灣媒體第一個 MCP Server** 並上架 Claude 官方 Connector Directory 與 OpenAI Plugins。具**資訊、傳播雙碩士**，曾發表第一作者期刊論文。熟悉 AI 工具、自然語言處理（NLP）與資料科學技術，並理解使用者需求，運用 TypeScript、Python 搭配 SQLite、Cloud SQL 與 Elasticsearch 建置後端及搜尋服務，並部署於 GCP。',
       en: 'Engineer at the Taiwan Central News Agency (CNA) Media Lab. I built Taiwan’s first MCP server for CNA and got it listed in Claude’s official Connector Directory. I hold master’s degrees in Bioinformatics and Journalism and have published **a journal paper as first author**. I work with AI tools, natural language processing (NLP) and data science techniques and deploying them on GCP.',
     },
     media: {
@@ -112,7 +112,7 @@ export const data = {
       bullets: [
         {
           zh: '主導 **中央社 MCP Server** 從零開發，建置新聞搜尋工具；著手設計結合 Elasticsearch BM25 和 rerank 的檢索系統，並運用 GCP 部署服務及資料庫；依據 MCP Apps 規格設計互動介面，讓 AI 回答以更直觀的視覺化方式呈現，並規劃中央社 MCP 的商業化模式。',
-          tech: { zh: '**主導中央社 MCP Server 從零開發，建置新聞搜尋工具；著手設計結合 Elasticsearch BM25 和 rerank 的檢索系統，運用 GCP 部署，並建置產品頁面與使用者 Dashboard；著手規劃中央社 MCP 的商業化模式。**' },
+          tech: { zh: '主導**中央社 MCP Server 從零開發**，建置新聞搜尋工具；著手設計結合 Elasticsearch BM25 和 rerank 的檢索系統，運用 **GCP 部署**，並建置產品頁面與使用者 Dashboard；著手規劃中央社 MCP 的商業化模式。' },
           href: 'work/cna-mcp/',
           en: 'Led the development of **CNA’s MCP Server** from scratch and built tools for news search. Began designing a retrieval system combining Elasticsearch BM25 with reranking, and deployed its services and databases on GCP. Designed interactive interfaces based on the MCP Apps specification to present AI responses through clearer, more intuitive visualizations, and planned a commercialization model for CNA’s MCP service.',
           pdf: {
@@ -122,7 +122,7 @@ export const data = {
         },
         {
           zh: '開發「**志明編輯助手**」Chrome 擴充功能，提供錯字檢查、標題建議、翻譯、配圖等 8 項功能，成為中央社目前使用最廣泛的 AI 工具，逾 90% 同事認為有助提升工作效率。',
-          tech: { zh: '**開發「志明編輯助手」Chrome 擴充功能，提供錯字檢查、標題建議、翻譯、配圖等 8 項後端服務，建置於 Cloud Function 並搭配 Proxy Routing，成為中央社目前使用最廣泛的 AI 工具，逾 90% 同事認為有助提升工作效率。**' },
+          tech: { zh: '開發「志明編輯助手」Chrome 擴充功能，提供錯字檢查、標題建議、翻譯、配圖等 8 項後端服務，建置於 **Cloud Function** 並搭配 Proxy Routing，成為**中央社目前使用最廣泛的 AI 工具**，逾 90% 同事認為有助提升工作效率。' },
           href: 'work/jiming-editor/',
           en: 'Developed **Jiming**, a Chrome extension with 8 features including typo checking, headline suggestions, translation and photo matching. It is now CNA’s most widely used AI tool, with over 90% of colleagues reporting improved efficiency.',
           pdf: {
@@ -142,16 +142,20 @@ export const data = {
           },
         },
         {
-          tracks: ['media', 'ai', 'startup'],
-          zh: '與編輯訪談後設計中央社短影音工作流：以 Discord 作為使用入口、Claude Code Plugin 執行製作，透過三個確認點保留編輯對敘事與畫面的控制。',
+          zh: '開發中央社短影音工作流，提供短影音編輯以 Discord 作為使用入口、Claude Code Plugin 執行製作。',
           href: 'work/jiming-shorts/',
-          en: 'Designed CNA’s short-form video workflow through editor interviews: Discord is the entry point, a Claude Code plugin handles production, and three checkpoints preserve editorial control over the story and visuals.',
+          en: 'Developed CNA’s short-form video workflow for editors, with Discord as the entry point and a Claude Code plugin for production.',
+          pdf: false,
+        },
+        {
+          zh: '提供外文社群編輯以網站為使用入口，串接 Hyperframe 後端渲染，快速製作模板化每週新聞回顧。',
+          en: 'Built a web interface for CNA’s foreign-language social media editors that uses Hyperframe for backend rendering, enabling them to quickly produce templated weekly news recaps.',
           pdf: false,
         },
         {
           tracks: ['tech', 'ai', 'media'],
           zh: '建置中央社中文斷詞、關鍵字與 NER 服務，以及配圖、影片推薦系統（GPT-4o Vision + Elasticsearch）。',
-          tech: { zh: '**建置中央社中文斷詞後端服務、關鍵字與 NER 服務，以及配圖、影片推薦系統 API（GPT-4o Vision + Elasticsearch）。**' },
+          tech: { zh: '建置**中央社中文斷詞後端服務**、關鍵字與 NER 服務，以及配圖、影片推薦系統 API（GPT-4o Vision + Elasticsearch）。' },
           href: 'work/nlp-media/',
           en: 'Built Chinese word segmentation, keyword extraction and named entity recognition (NER) services for CNA, along with photo and video recommendation systems using GPT-4o Vision and Elasticsearch.',
           pdf: {
