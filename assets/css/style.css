@@ -823,7 +823,6 @@ html[data-pdf="true"][data-track="media"] .sheet { --pad: 4mm; }
 html[data-pdf="true"][data-track="media"] .id { gap: 1mm 4mm; padding-block: 1.6mm; }
 html[data-pdf="true"][data-track="media"] .id__main { font-size: 24pt; }
 html[data-pdf="true"][data-track="media"] .id__alt { margin-top: 2px; }
-html[data-pdf="true"][data-track="media"] .id__role { margin-top: 4px; font-size: 9pt; }
 html[data-pdf="true"][data-track="media"][lang="zh-Hant"] .lead { font-size: 9pt; }
 html[data-pdf="true"][data-track="media"] .sec {
   grid-template-columns: 20mm minmax(0, 1fr);
@@ -832,6 +831,13 @@ html[data-pdf="true"][data-track="media"] .sec {
 }
 html[data-pdf="true"][data-track="media"] .entry + .entry { margin-top: 0.7mm; padding-top: 0.7mm; }
 html[data-pdf="true"][data-track="media"] .entry__label { grid-column: 1; grid-row: 1; }
+html[data-pdf="true"][data-track="media"] .entry:has(.period__note) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 3mm;
+}
+html[data-pdf="true"][data-track="media"] .entry:has(.period__note) .entry__head { display: contents; }
+html[data-pdf="true"][data-track="media"] .entry:has(.period__note) > .bullets { grid-column: 1; grid-row: 2; }
 html[data-pdf="true"][data-track="media"] .entry__label h3,
 html[data-pdf="true"][data-track="media"] .entry__label .entry__org { display: inline; }
 html[data-pdf="true"][data-track="media"] .entry__label .entry__org::before,
@@ -839,8 +845,8 @@ html[data-pdf="true"][data-track="media"] .row__content .row__m::before {
   content: " · ";
   margin-inline: 0.25em;
 }
-html[data-pdf="true"][data-track="media"] .bullets { margin-top: 0.8mm; gap: 0.45mm; line-height: 1.45; }
-html[data-pdf="true"][data-track="media"] .rows li { line-height: 1.5; }
+html[data-pdf="true"][data-track="media"] .bullets { margin-top: 0.8mm; gap: 0.45mm; line-height: 1.52; }
+html[data-pdf="true"][data-track="media"] .rows li { line-height: 1.56; }
 html[data-pdf="true"][data-track="media"] .row__content { grid-column: 1; grid-row: 1; }
 html[data-pdf="true"][data-track="media"] .sec--experience .entry__note {
   display: block;

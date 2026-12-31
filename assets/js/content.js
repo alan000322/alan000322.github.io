@@ -134,7 +134,11 @@ export const data = {
     role: {
       tech: { zh: '', en: 'Software Engineer — Backend & Data' },
       ai: { zh: '生成式 AI 工程師', en: 'Generative AI Engineer' },
-      media: { zh: '媒體科技工程師・資料新聞', en: 'Newsroom Technologist & Data Journalist' },
+      media: {
+        zh: '媒體科技工程師・資料新聞',
+        en: 'Newsroom Technologist & Data Journalist',
+        pdf: { zh: '', en: '' },
+      },
       startup: { zh: '產品導向工程師', en: 'Product-minded Engineer' },
     },
     contact: [
@@ -159,8 +163,8 @@ export const data = {
       en: 'Engineer at the Taiwan Central News Agency (CNA) Media Lab. I built Taiwan’s first MCP server for CNA and got it listed in Claude’s official Connector Directory. I hold master’s degrees in Bioinformatics and Journalism and have published **a journal paper as first author**. I work with AI tools, natural language processing (NLP) and data science techniques and deploying them on GCP.',
     },
     media: {
-      zh: '在新聞室寫程式的人。台大新聞所、陽明交大生物資訊碩士，在中央社媒體實驗室**打造編輯每天使用的 AI 工具**。此外，也著手寫過多篇資料新聞，對於科學與科技產業傳播、政治傳播等領域有興趣。',
-      en: 'A developer working in the newsroom. I hold master’s degrees in Journalism from NTU and Bioinformatics from NYCU. At the CNA Media Lab, I **build AI tools that editors use every day**. I have also written several data journalism stories. My interests include science and technology industry communication and political communication.',
+      zh: '在新聞室寫程式的人。台大新聞所、陽明交大生物資訊碩士，在中央社媒體實驗室**打造編輯每天使用的 AI 工具**。此外，也著手寫過多篇資料圖文敘事，對於科學與科技產業傳播、政治傳播等領域有興趣。',
+      en: 'A developer working in the newsroom. I hold master’s degrees in Journalism from NTU and Bioinformatics from NYCU. At the CNA Media Lab, I **build AI tools that editors use every day**. I have also produced several data-driven stories that combine writing and visuals. My interests include science and technology industry communication and political communication.',
     },
     startup: {
       zh: '喜歡把模糊的問題做成大家每天在用的產品。在中央社**從原型一路做到上線**：志明編輯助手、中央社 MCP，再到訂閱與計費；在校友總會**用自動化補上人力缺口**；也當過學生議會議長和社團社長。',
@@ -429,8 +433,23 @@ export const data = {
   ],
 
   mediaWriting: {
-    // Order by publication, or by the latest dated entry for the old blog archive.
-    web: [mcpArticle, newsroomImagesArticle, mediaPremier12, blogArchive, nanshanReporting, wbcAnalysis, privacyReporting, netflixReporting, columnArchive],
+    web: [
+      mediaPremier12,
+      nanshanReporting,
+      wbcAnalysis,
+      privacyReporting,
+      netflixReporting,
+      mcpArticle,
+      blogArchive,
+      {
+        ...columnArchive,
+        title: blogArchive.title,
+        meta: {
+          zh: `${columnArchive.title.zh}｜${columnArchive.meta.zh}`,
+          en: `${columnArchive.title.en} · ${columnArchive.meta.en}`,
+        },
+      },
+    ],
     pdf: [
       mediaPremier12,
       nanshanReporting,
