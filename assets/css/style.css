@@ -818,6 +818,37 @@ html[data-pdf="true"][data-track="baseball"] .bullets { line-height: 1.42; }
 html[data-pdf="true"][data-track="baseball"][lang="en"] .sec { padding-block: 2.1mm; }
 html[data-pdf="true"][data-track="baseball"][lang="en"] .bullets { line-height: 1.47; }
 html[data-pdf="true"][data-track="baseball"][lang="en"] .rows li { padding-block: 1mm; }
+
+html[data-pdf="true"][data-track="media"] .sheet { --pad: 4mm; }
+html[data-pdf="true"][data-track="media"] .id { gap: 1mm 4mm; padding-block: 1.6mm; }
+html[data-pdf="true"][data-track="media"] .id__main { font-size: 24pt; }
+html[data-pdf="true"][data-track="media"] .id__alt { margin-top: 2px; }
+html[data-pdf="true"][data-track="media"] .id__role { margin-top: 4px; font-size: 9pt; }
+html[data-pdf="true"][data-track="media"][lang="zh-Hant"] .lead { font-size: 9pt; }
+html[data-pdf="true"][data-track="media"] .sec {
+  grid-template-columns: 20mm minmax(0, 1fr);
+  gap: 3mm;
+  padding-block: 0.9mm;
+}
+html[data-pdf="true"][data-track="media"] .entry + .entry { margin-top: 0.7mm; padding-top: 0.7mm; }
+html[data-pdf="true"][data-track="media"] .entry__label { grid-column: 1; grid-row: 1; }
+html[data-pdf="true"][data-track="media"] .entry__label h3,
+html[data-pdf="true"][data-track="media"] .entry__label .entry__org { display: inline; }
+html[data-pdf="true"][data-track="media"] .entry__label .entry__org::before,
+html[data-pdf="true"][data-track="media"] .row__content .row__m::before {
+  content: " · ";
+  margin-inline: 0.25em;
+}
+html[data-pdf="true"][data-track="media"] .bullets { margin-top: 0.8mm; gap: 0.45mm; line-height: 1.45; }
+html[data-pdf="true"][data-track="media"] .rows li { line-height: 1.5; }
+html[data-pdf="true"][data-track="media"] .row__content { grid-column: 1; grid-row: 1; }
+html[data-pdf="true"][data-track="media"] .sec--experience .entry__note {
+  display: block;
+  margin-top: 0.5mm;
+  font-size: 7pt;
+}
+html[data-pdf="true"][data-track="media"] .pdf-footer__qr { flex-basis: 14mm; }
+
 .print-pdf {
   position: fixed;
   z-index: 10;
@@ -847,6 +878,7 @@ html[data-pdf="true"] .print-pdf { position: static; padding: 13px 18px; }
    ============================================================ */
 @page { size: A4; margin: 11mm 12mm; }
 @page baseball { size: A4; margin: 7mm 9mm; }
+@page media { size: A4; margin: 6mm 7mm; }
 @media print {
   :root, html[data-track] {
     --canvas: #fff; --paper: #fff;
@@ -878,6 +910,19 @@ html[data-pdf="true"] .print-pdf { position: static; padding: 13px 18px; }
   html[data-pdf="true"] .sheet { display: flex; flex-direction: column; min-height: 274mm; overflow: visible; }
   html[data-pdf="true"][data-track="baseball"] body { page: baseball; }
   html[data-pdf="true"][data-track="baseball"] .sheet { min-height: 282mm; }
+  html[data-pdf="true"][data-track="media"] body { page: media; }
+  html[data-pdf="true"][data-track="media"] .sheet { min-height: 284mm; }
+  html[data-pdf="true"][data-track="media"] .sec--mediaWriting .more {
+    display: inline-flex !important;
+    margin-left: 2px;
+    width: 11px;
+    height: 11px;
+    border: 1px solid var(--hair);
+    border-radius: 1px;
+    background: none;
+    color: var(--ink);
+  }
+  html[data-pdf="true"][data-track="media"] .sec--mediaWriting .more svg { width: 8px; height: 8px; }
   .pdf-footer { break-inside: avoid; }
 }
 

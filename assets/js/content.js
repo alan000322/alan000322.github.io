@@ -8,6 +8,11 @@ const techOrder = {
 };
 const techPdfOrder = ['experience', 'skills', 'education', 'projects', 'publications'];
 
+const cnaMcpTalk = {
+  zh: '2026/12/3 受邀至資料科學社群版聚於國泰金融中心分享技術經驗。',
+  en: 'Invited to share technical lessons at the Taiwan Data Science Community meetup at Cathay Financial Center on December 3, 2026.',
+};
+
 const premier12Analysis = {
   title: { zh: '《棒球 12 強特別報導：火球投手暴增》', en: 'Premier12 special: the rise of the fireball pitcher' },
   meta: { zh: '中央社｜主責「遺珠」章節球速與球種分析', en: 'CNA · led the pitch speed & type analysis chapter' },
@@ -21,6 +26,55 @@ const wbcAnalysis = {
   href: 'posts/2023-03-14-wbc-poola/',
 };
 const analysisPortfolioUrl = 'https://vocus.cc/salon/chiatzu';
+
+const nanshanReporting = {
+  title: { zh: '《莫要獨留青塚向黃昏：南山公墓墓葬群保存困境與展望》', en: 'Nanshan Cemetery: preserving a historic burial ground' },
+  meta: { zh: '網頁敘事與前端製作｜第七屆全球華文永續報導獎 學生組融媒體類優等獎', en: 'Interactive build · Merit Award, Student Multimedia, 7th Global Chinese Sustainability Journalism Awards' },
+  period: '2023',
+  href: 'https://alan000322.github.io/cemetery_story/',
+};
+const privacyReporting = {
+  title: { zh: '《為何個資外洩始終不減？》', en: 'Why Personal-Data Leaks Keep Happening' },
+  meta: { zh: '報導者｜主責資料處理與視覺化，共同採訪寫作（R、Python）', en: 'The Reporter · led data and visuals, co-reported (R, Python)' },
+  period: '2023',
+  href: 'https://www.twreporter.org/a/personal-data-leaked-e-commerce',
+};
+const netflixReporting = {
+  title: { zh: '《台灣觀眾 Netflix 觀劇全解析》', en: 'What Taiwan Watches on Netflix' },
+  meta: { zh: '爬取排行資料，R 分析與互動網頁', en: 'Scraped rankings, R analysis, interactive page' },
+  period: '2022',
+  href: 'https://alan000322.github.io/KoreaDrama-TaiwanNetflixAnalysis/',
+};
+const mediaPremier12 = {
+  ...premier12Analysis,
+  meta: {
+    zh: premier12Analysis.meta.zh + '｜入圍第 24 屆卓越新聞獎不分媒體類新聞敘事創新獎',
+    en: premier12Analysis.meta.en + ' · Finalist, 24th Excellent Journalism Award for News Narrative Innovation',
+  },
+};
+const mcpArticle = {
+  title: { zh: '以開發者角度看「中央社 MCP」', en: 'CNA’s MCP, from the Developer’s Side' },
+  period: '2026.09',
+  href: 'https://vocus.cc/article/6aa3af6bfd897800016129a3',
+};
+const newsroomImagesArticle = {
+  title: { zh: '新聞可以不要 AI 做圖、做影片嗎？', en: 'Can Newsrooms Say No to AI Images and Video?' },
+  period: '2026.07',
+  tracks: ['media', 'startup'],
+  href: 'https://vocus.cc/article/6a50a5f0fd8978000147437a',
+};
+const blogArchive = {
+  title: { zh: '資料新聞與科技應用文章精選', en: 'Selected data & tech posts' },
+  meta: { zh: '舊部落格 18 篇：資料分析、專題幕後、工具實作', en: '18 posts from my old blog (in Chinese)' },
+  period: '2022 — 2024',
+  href: 'posts/',
+};
+const columnArchive = {
+  title: { zh: '方格子沙龍「CT｜何家慈」', en: '“CT | Chia Tzu Ho” column on vocus' },
+  meta: { zh: '近百篇 AI 開發、資料新聞與數位工具文章', en: 'Nearly 100 articles on AI development, data journalism and tools (in Chinese)' },
+  period: { zh: '2022 — 至今', en: '2022 — Present' },
+  href: analysisPortfolioUrl,
+};
 
 export const data = {
   photos: {
@@ -39,8 +93,8 @@ export const data = {
       main: techOrder.main.map((key) => key === 'journalism' ? 'analysis' : key),
     },
     media: {
-      main: ['experience', 'journalism', 'awards', 'writing', 'projects', 'education', 'publications', 'leadership'],
-      side: ['skills', 'languages'],
+      main: ['experience', 'mediaWriting', 'awards', 'projects', 'education', 'publications', 'leadership'],
+      side: ['languages'],
     },
     startup: {
       main: ['experience', 'projects', 'leadership', 'awards', 'education', 'publications'],
@@ -53,7 +107,7 @@ export const data = {
     ai: ['experience', 'education', 'projects', 'leadership', 'publications', 'skills'],
     tech: techPdfOrder,
     baseball: [...techPdfOrder, 'analysis', 'awards'],
-    media: ['experience', 'journalism', 'awards', 'writing'],
+    media: ['experience', 'education', 'projects', 'publications', 'mediaWriting'],
     startup: ['experience', 'projects', 'leadership', 'education'],
   },
 
@@ -65,6 +119,7 @@ export const data = {
     publications: { zh: '學術發表', en: 'Publications' },
     talks: { zh: '演講', en: 'Talks' },
     writing: { zh: '專欄寫作', en: 'Writing' },
+    mediaWriting: { zh: '圖文寫作', en: 'Selected Writing & Visual Stories' },
     education: { zh: '學歷', en: 'Education' },
     leadership: { zh: '領導經驗', en: 'Leadership' },
     awards: { baseball: { zh: '獲獎經歷', en: 'Awards' }, default: { zh: '獲獎', en: 'Awards' } },
@@ -104,8 +159,8 @@ export const data = {
       en: 'Engineer at the Taiwan Central News Agency (CNA) Media Lab. I built Taiwan’s first MCP server for CNA and got it listed in Claude’s official Connector Directory. I hold master’s degrees in Bioinformatics and Journalism and have published **a journal paper as first author**. I work with AI tools, natural language processing (NLP) and data science techniques and deploying them on GCP.',
     },
     media: {
-      zh: '在新聞室寫程式的人。台大新聞所、陽明交大生物資訊碩士，在中央社媒體實驗室**打造編輯每天使用的 AI 工具**。此外，也著手寫過多篇資料新聞、主持 Podcast，對於科學與科技產業傳播、資料新聞、政治傳播領域有興趣。',
-      en: 'A developer working in the newsroom. I hold master’s degrees in Journalism from NTU and Bioinformatics from NYCU, and at the CNA Media Lab, I **build AI tools that editors use every day**. I have also produced several data journalism projects and hosted a podcast. My interests span science communication, communication in the technology sector, data journalism and political communication.',
+      zh: '在新聞室寫程式的人。台大新聞所、陽明交大生物資訊碩士，在中央社媒體實驗室**打造編輯每天使用的 AI 工具**。此外，也著手寫過多篇資料新聞，對於科學與科技產業傳播、政治傳播等領域有興趣。',
+      en: 'A developer working in the newsroom. I hold master’s degrees in Journalism from NTU and Bioinformatics from NYCU. At the CNA Media Lab, I **build AI tools that editors use every day**. I have also written several data journalism stories. My interests include science and technology industry communication and political communication.',
     },
     startup: {
       zh: '喜歡把模糊的問題做成大家每天在用的產品。在中央社**從原型一路做到上線**：志明編輯助手、中央社 MCP，再到訂閱與計費；在校友總會**用自動化補上人力缺口**；也當過學生議會議長和社團社長。',
@@ -135,6 +190,14 @@ export const data = {
       bullets: [
         {
           zh: '主導 **中央社 MCP Server** 從零開發，建置新聞搜尋工具；著手設計結合 Elasticsearch BM25 和 rerank 的檢索系統，並運用 GCP 部署服務及資料庫；依據 MCP Apps 規格設計互動介面，讓 AI 回答以更直觀的視覺化方式呈現，並規劃中央社 MCP 的商業化模式。',
+          ai: {
+            zh: `**主導 中央社 MCP Server 從零開發，建置 AI 新聞檢索工具**。著手設計結合 Elasticsearch BM25 和 rerank 的檢索系統，並運用 GCP 部署服務及資料庫。依據 MCP Apps 規格設計互動介面，讓 AI 回答以更直觀的視覺化方式呈現，並規劃中央社 MCP 的商業化模式。${cnaMcpTalk.zh}`,
+            en: `**Led the development of CNA’s MCP Server from scratch and built AI-powered news search tools.** Began designing a retrieval system combining Elasticsearch BM25 with reranking and deployed its services and databases on GCP. Designed MCP Apps interfaces to visualize AI answers and planned commercialization for the service. ${cnaMcpTalk.en}`,
+            pdf: {
+              zh: `**主導 中央社 MCP Server 從零開發，建置 AI 新聞檢索工具**。建置 BM25 + rerank 檢索及 MCP Apps 互動介面，部署於 GCP，並規劃商業化模式。${cnaMcpTalk.zh}`,
+              en: `**Led development of CNA’s MCP Server from scratch and built AI-powered news search tools.** Built BM25 retrieval with reranking and MCP Apps interfaces, deployed on GCP, and planned commercialization. ${cnaMcpTalk.en}`,
+            },
+          },
           tech: { zh: '主導**中央社 MCP Server 從零開發**，建置新聞搜尋工具；著手設計結合 Elasticsearch BM25 和 rerank 的檢索系統，運用 **GCP 部署**，並建置產品頁面與使用者 Dashboard；著手規劃中央社 MCP 的商業化模式。' },
           href: 'work/cna-mcp/',
           hrefs: [
@@ -171,7 +234,11 @@ export const data = {
           zh: '開發中央社**短影音工作流**，提供短影音編輯以 Discord 作為使用入口、Claude Code Plugin 執行製作；提供外文社群編輯以網站為使用入口，串接 Hyperframe 後端渲染，快速製作模板化每週新聞回顧。',
           href: 'work/jiming-shorts/',
           en: 'Developed two short-form video tools for CNA: a Discord workflow powered by a Claude Code plugin for video editors, and a web tool with Hyperframe backend rendering for foreign-language social media editors to quickly produce templated weekly news recaps.',
-          pdf: false,
+          pdfTracks: ['media'],
+          pdf: {
+            zh: '製作新聞短影音，開發 Discord／Claude Code 流程及 Hyperframe 外文社群每週新聞回顧工具。',
+            en: 'Produced news shorts and built a Discord/Claude Code workflow and a Hyperframe tool for weekly foreign-language news recaps.',
+          },
         },
         {
           tracks: ['tech', 'ai', 'media'],
@@ -190,7 +257,11 @@ export const data = {
           tech: { zh: '' },
           href: 'work/data-journalism/',
           en: 'Contributed to digital news features, including Premier12 baseball data analysis and live election results through integration with the Central Election Commission API.',
-          pdf: false,
+          pdfTracks: ['media'],
+          pdf: {
+            zh: '參與 12 強棒球數據分析及選舉即時開票專題，串接中選會 API。',
+            en: 'Contributed to Premier12 data coverage and live election results using the Central Election Commission API.',
+          },
         }
       ],
     },
@@ -201,7 +272,7 @@ export const data = {
       periodNote: { zh: '2023.12–2024.05 服替代役暫停', en: 'Paused 2023.12–2024.05 for alternative service' },
       rank: { default: 10, media: 20 },
       tracks: ['tech', 'ai', 'media'],
-      pdfTracks: ['tech', 'ai'],
+      pdfTracks: ['tech', 'ai', 'media'],
       bullets: [
         { zh: '以爬蟲蒐集社群平台資料，用 Python 清理大型資料集。', en: 'Collected social media data with crawlers and cleaned large datasets in Python.' },
         { zh: '以 BERT 模型自動分類臉書貼文，供網絡分析使用。', en: 'Classified Facebook posts with BERT for network analysis.' },
@@ -230,7 +301,7 @@ export const data = {
     },
     {
       title: { zh: '教學助教', en: 'Teaching Assistant' },
-      pdf: false,
+      pdfTracks: ['media'],
       org: { zh: '國立陽明交通大學　生物科技學系、外國語文學系', en: 'National Yang Ming Chiao Tung University — Biological Science & Technology; Foreign Languages' },
       period: '2018 — 2021',
       rank: { default: 30 },
@@ -241,7 +312,7 @@ export const data = {
     },
     {
       title: { zh: '行政助理', en: 'Administrative Assistant' },
-      pdf: false,
+      pdfTracks: ['media'],
       org: { zh: '國立交通大學　科技法律學院', en: 'NCTU — School of Law' },
       period: '2020 — 2021',
       rank: { default: 40 },
@@ -285,7 +356,7 @@ export const data = {
     },
     {
       title: { zh: 'LINE 防疫照護聊天機器人', en: 'LINE COVID-Care Chatbot' },
-      pdf: false,
+      pdfTracks: ['media'],
       href: 'https://www.cna.com.tw/news/ahel/202205100290.aspx',
       org: { zh: '陽明交大防疫志工團隊', en: 'NYCU COVID volunteer team' },
       period: '2022',
@@ -298,10 +369,10 @@ export const data = {
 
   journalism: [
     premier12Analysis,
-    { title: { zh: '《莫要獨留青塚向黃昏：南山公墓墓葬群保存困境與展望》', en: 'Nanshan Cemetery: preserving a historic burial ground' }, meta: { zh: '網頁敘事與前端製作｜第七屆全球華文永續報導獎 學生組融媒體類優等獎', en: 'Interactive build · Merit Award, Student Multimedia, 7th Global Chinese Sustainability Journalism Awards' }, period: '2023', href: 'https://alan000322.github.io/cemetery_story/' },
-    { title: { zh: '《為何個資外洩始終不減？》', en: 'Why Personal-Data Leaks Keep Happening' }, meta: { zh: '報導者｜主責資料處理與視覺化，共同採訪寫作（R、Python）', en: 'The Reporter · led data and visuals, co-reported (R, Python)' }, period: '2023', href: 'https://www.twreporter.org/a/personal-data-leaked-e-commerce' },
+    nanshanReporting,
+    privacyReporting,
     { ...wbcAnalysis, pdf: false },
-    { title: { zh: '《台灣觀眾 Netflix 觀劇全解析》', en: 'What Taiwan Watches on Netflix' }, meta: { zh: '爬取排行資料，R 分析與互動網頁', en: 'Scraped rankings, R analysis, interactive page' }, period: '2022', href: 'https://alan000322.github.io/KoreaDrama-TaiwanNetflixAnalysis/', pdf: false },
+    { ...netflixReporting, pdf: false },
     { title: { zh: '**全部作品與資料分析文章**', en: '**All work and data posts**' }, href: analysisPortfolioUrl, pdf: false },
   ],
 
@@ -344,33 +415,10 @@ export const data = {
   ],
 
   writing: [
-    {
-      title: { zh: '資料新聞與科技應用文章精選', en: 'Selected data & tech posts' },
-      pdf: false,
-      meta: { zh: '舊部落格 18 篇：資料分析、專題幕後、工具實作', en: '18 posts from my old blog (in Chinese)' },
-      period: '2022 — 2024',
-      rank: { default: 60, media: 5 },
-      href: 'posts/',
-    },
-    {
-      title: { zh: '方格子沙龍「CT｜何家慈」', en: '“CT | Chia Tzu Ho” column on vocus' },
-      meta: { zh: '近百篇 AI 開發、資料新聞與數位工具文章', en: 'Nearly 100 articles on AI development, data journalism and tools (in Chinese)' },
-      period: { zh: '2022 — 至今', en: '2022 — Present' },
-      href: 'https://vocus.cc/salon/chiatzu',
-    },
-    {
-      title: { zh: '以開發者角度看「中央社 MCP」', en: 'CNA’s MCP, from the Developer’s Side' },
-      pdf: false,
-      period: '2026.09',
-      href: 'https://vocus.cc/salon/chiatzu',
-    },
-    {
-      title: { zh: '新聞可以不要 AI 做圖、做影片嗎？', en: 'Can Newsrooms Say No to AI Images and Video?' },
-      pdf: false,
-      period: '2026.07',
-      tracks: ['media', 'startup'],
-      href: 'https://vocus.cc/salon/chiatzu',
-    },
+    { ...blogArchive, pdf: false, rank: { default: 60, media: 5 } },
+    columnArchive,
+    { ...mcpArticle, pdf: false },
+    { ...newsroomImagesArticle, pdf: false },
     {
       title: { zh: 'Claude Code 開發團隊 Boris Cherny 親授：十大 AI 寫程式心法', en: 'Ten AI Coding Lessons from Claude Code’s Boris Cherny' },
       pdf: false,
@@ -379,6 +427,18 @@ export const data = {
       href: 'https://vocus.cc/salon/chiatzu',
     },
   ],
+
+  mediaWriting: {
+    // Order by publication, or by the latest dated entry for the old blog archive.
+    web: [mcpArticle, newsroomImagesArticle, mediaPremier12, blogArchive, nanshanReporting, wbcAnalysis, privacyReporting, netflixReporting, columnArchive],
+    pdf: [
+      mediaPremier12,
+      nanshanReporting,
+      privacyReporting,
+      { ...wbcAnalysis, href: new URL(wbcAnalysis.href, 'https://alan000322.github.io/').href },
+      mcpArticle,
+    ],
+  },
 
   education: [
     {

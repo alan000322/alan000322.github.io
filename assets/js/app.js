@@ -7,6 +7,7 @@ const lang = root.dataset.lang;
 const track = root.dataset.track;
 const baseTrack = track === 'baseball' ? 'tech' : track;
 const pdfMode = root.dataset.pdf === 'true';
+const mediaPdf = pdfMode && track === 'media';
 
 // No photo by default. Chinese can opt in with ?photo=formal|talk; English never shows one.
 const photoParam = q.get('photo');
@@ -101,11 +102,12 @@ function entries(items) {
       }).join('');
       const note = md(tv(e.note));
       const tags = e.tags ? `<p class="entry__tags">${tv(e.tags).map((x) => `<span>${esc(x)}</span>`).join('')}</p>` : '';
+      const title = `<h3>${md(tv(e.title))}${extLink(e.href)}</h3>`;
+      const org = e.org ? `<p class="entry__org">${esc(t(tv(e.org)))}</p>` : '';
+      const date = period(e.period, e.periodNote);
       return `<article class="entry">
         <div class="entry__head">
-          <h3>${md(tv(e.title))}${extLink(e.href)}</h3>
-          ${period(e.period, e.periodNote)}
-          ${e.org ? `<p class="entry__org">${esc(t(tv(e.org)))}</p>` : ''}
+          ${mediaPdf ? `<div class="entry__label">${title}${org}</div>${date}` : title + date + org}
         </div>
         ${note ? `<p class="entry__note">${note}</p>` : ''}
         ${bullets ? `<ul class="bullets">${bullets}</ul>` : ''}
@@ -119,9 +121,10 @@ function compact(items) {
   const rows = list(items)
     .map((e) => {
       const meta = e.meta ? t(e.meta) : '';
+      const title = `<span class="row__t">${md(tv(e.title))}${extLink(e.href)}</span>`;
+      const detail = meta ? `<span class="row__m">${esc(meta)}</span>` : '';
       return `<li>
-        <span class="row__t">${md(tv(e.title))}${extLink(e.href)}</span>
-        ${meta ? `<span class="row__m">${esc(meta)}</span>` : ''}
+        ${mediaPdf ? `<div class="row__content">${title}${detail}</div>` : title + detail}
         ${period(e.period)}
       </li>`;
     })
@@ -145,6 +148,7 @@ const builders = {
   publications: () => section('publications', compact(data.publications)),
   talks: () => section('talks', compact(data.talks)),
   writing: () => section('writing', compact(data.writing)),
+  mediaWriting: () => section('mediaWriting', compact(pdfMode ? data.mediaWriting.pdf : data.mediaWriting.web)),
   education: () => section('education', entries(data.education)),
   awards: () => section('awards', compact(data.awards)),
   leadership: () => section('leadership', compact(data.leadership)),
